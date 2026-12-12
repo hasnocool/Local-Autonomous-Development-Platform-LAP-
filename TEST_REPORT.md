@@ -30,13 +30,14 @@
 ## GitHub Actions attempts
 
 Workflow: .github/workflows/ci.yml  
-Commit: 2a21c563de170cb302678fa6371ca2bc47c58ea7
+Tested head commit: 197353ba85dd5a09a3674853c31d73bbcc5ac60b
 
-| Run | Event | Matrix jobs | Result |
+| Run | Event / attempt | Matrix jobs | Result |
 |---|---|---|---|
-| 49041967818 | push | Python 3.12, 3.13 | Both failed before runner assignment; no steps recorded. |
-| 49041971982 | pull_request | Python 3.12, 3.13 | Both failed before runner assignment; no steps recorded. |
-| 49041971982 attempt 2 | retry | Python 3.12, 3.13 | Both again failed before runner assignment; no steps recorded. |
+| 49041967818 | push / attempt 1 | Python 3.12, 3.13 | Both failed before runner assignment; no steps recorded. |
+| 49041971982 | pull_request / attempt 1 | Python 3.12, 3.13 | Both failed before runner assignment; no steps recorded. |
+| 49041971982 | retry / attempt 2 | Python 3.12, 3.13 | Both again failed before runner assignment; no steps recorded. |
+| 49042202949 | updated branch push / attempt 1 | Python 3.12, 3.13 | Both failed before runner assignment; no steps recorded. |
 
 The GitHub Actions job records report runner_id=0, empty step arrays and no runner name. The job-log endpoint returned no downloadable log. The underlying cause is not established from the available evidence. Check repository Actions settings, hosted-runner availability/usage and organization/account restrictions. Do not interpret these results as proof that the code tests failed or passed.
 
