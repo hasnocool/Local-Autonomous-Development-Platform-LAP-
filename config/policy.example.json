@@ -1,0 +1,8 @@
+{
+  "max_log_bytes": 10485760,
+  "max_snapshot_bytes": 2147483648,
+  "min_available_memory_mb": 3072,
+  "min_free_disk_mb": 2048,
+  "max_parallel_jobs": 1,
+  "max_attempts": 5
+}
