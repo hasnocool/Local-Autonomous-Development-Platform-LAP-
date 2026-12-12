@@ -1,0 +1,66 @@
+{
+  "title": "Implement the sample project's requested behavior",
+  "workspace": "/absolute/path/to/sample_project",
+  "worker_id": "implementation-worker",
+  "command": [
+    "python3",
+    "tools/implement.py"
+  ],
+  "timeout_seconds": 120,
+  "network_access": false,
+  "idempotent": true,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "description": "The public answer function returns the integer 42.",
+      "failure_ids": [
+        "F-006",
+        "F-011",
+        "F-020"
+      ]
+    }
+  ],
+  "acceptance": {
+    "required_paths": [
+      "README.md",
+      "CHANGELOG.md"
+    ],
+    "allowed_deletions": [],
+    "checks": [
+      {
+        "id": "TEST-001",
+        "kind": "command",
+        "role": "behavioral",
+        "argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "timeout_seconds": 60,
+        "requirement_ids": [
+          "REQ-001"
+        ],
+        "required": true
+      }
+    ],
+    "review": {
+      "reviewer_id": "rule-based-independent-reviewer",
+      "argv": [
+        "python3",
+        "tools/review.py"
+      ],
+      "timeout_seconds": 60,
+      "requirement_ids": [
+        "REQ-001"
+      ]
+    },
+    "protected_paths": [
+      "tests",
+      "tools/review.py"
+    ]
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "project": "Local Autonomous Development Platform",
+  "version": "0.1.0",
+  "invariants": [
+    "INV-001: Preserve existing functionality by default.",
+    "INV-002: Recovery is owned by the supervisor, independent of agent sessions.",
+    "INV-003: Completion requires independently verifiable evidence.",
+    "INV-004: No silent scope change or destructive action.",
+    "INV-005: Fail closed when ownership or recovery is uncertain."
+  ],
+  "failure_classes": [
+    {
+      "id": "F-001",
+      "name": "Agent or command timeout",
+      "priority": "P0"
+    },
+    {
+      "id": "F-002",
+      "name": "Orphaned child process",
+      "priority": "P0"
+    },
+    {
+      "id": "F-003",
+      "name": "Model quota/rate-limit exhaustion",
+      "priority": "P1"
+    },
+    {
+      "id": "F-004",
+      "name": "Fallback unavailable or inference hang",
+      "priority": "P1"
+    },
+    {
+      "id": "F-005",
+      "name": "Silent scope change or functionality removal",
+      "priority": "P0"
+    },
+    {
+      "id": "F-006",
+      "name": "Stubs, placeholders or skeletons",
+      "priority": "P0"
+    },
+    {
+      "id": "F-007",
+      "name": "Workspace escape or hallucinated paths",
+      "priority": "P0"
+    },
+    {
+      "id": "F-008",
+      "name": "Context loss or forgotten project state",
+      "priority": "P0"
+    },
+    {
+      "id": "F-009",
+      "name": "CPU/RAM/GPU exhaustion and OOM",
+      "priority": "P0/P1"
+    },
+    {
+      "id": "F-010",
+      "name": "Disk exhaustion from caches/logs/artifacts",
+      "priority": "P0"
+    },
+    {
+      "id": "F-011",
+      "name": "Missing tests or weak guardrails",
+      "priority": "P0"
+    },
+    {
+      "id": "F-012",
+      "name": "No independent reviewer",
+      "priority": "P0"
+    },
+    {
+      "id": "F-013",
+      "name": "Retry loops and repeated failed hypotheses",
+      "priority": "P0/P1"
+    },
+    {
+      "id": "F-014",
+      "name": "Silent hang or hidden tool error",
+      "priority": "P0"
+    },
+    {
+      "id": "F-015",
+      "name": "Concurrent edits/clobbering",
+      "priority": "P0"
+    },
+    {
+      "id": "F-016",
+      "name": "Documentation drift and duplicate docs",
+      "priority": "P1"
+    },
+    {
+      "id": "F-017",
+      "name": "Turn/token/budget exhaustion",
+      "priority": "P1"
+    },
+    {
+      "id": "F-018",
+      "name": "Heavy GUI/agent overhead harms host",
+      "priority": "P2"
+    },
+    {
+      "id": "F-019",
+      "name": "Malformed tool output/protocol failure",
+      "priority": "P1"
+    },
+    {
+      "id": "F-020",
+      "name": "Unverified task completion",
+      "priority": "P0"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "name": "Requirements and repository foundation",
+      "status": "IN_PROGRESS",
+      "tasks": [
+        {
+          "id": "M0-01",
+          "name": "Create fourteen canonical specifications and repository structure",
+          "status": "DONE"
+        },
+        {
+          "id": "M0-02",
+          "name": "Define twenty permanent failure IDs",
+          "status": "DONE"
+        },
+        {
+          "id": "M0-03",
+          "name": "Define three primary invariants and traceability",
+          "status": "DONE"
+        },
+        {
+          "id": "M0-04",
+          "name": "Operator review and approval",
+          "status": "NOT_STARTED"
+        }
+      ],
+      "exit_conditions": [
+        "All failure classes map to requirements and tests or explicit deferral",
+        "Operator approves requirements and threat model"
+      ]
+    },
+    {
+      "id": "M1",
+      "name": "Durable supervisor, workspace protection and completion gates",
+      "status": "IN_PROGRESS",
+      "tasks": [
+        {
+          "id": "M1-01",
+          "name": "SQLite WAL job ledger and event history",
+          "status": "DONE"
+        },
+        {
+          "id": "M1-02",
+          "name": "Workspace baseline and external attempt snapshots",
+          "status": "DONE"
+        },
+        {
+          "id": "M1-03",
+          "name": "Supervised process groups, timeouts and bounded logs",
+          "status": "DONE"
+        },
+        {
+          "id": "M1-04",
+          "name": "Startup recovery and cancellation states",
+          "status": "DONE"
+        },
+        {
+          "id": "M1-05",
+          "name": "Default Bubblewrap sandbox and fail-closed behavior",
+          "status": "DONE"
+        },
+        {
+          "id": "M1-06",
+          "name": "Evidence-based acceptance and review gate",
+          "status": "DONE"
+        },
+        {
+          "id": "M1-07",
+          "name": "Automated failure-injection tests",
+          "status": "DONE"
+        },
+        {
+          "id": "M1-08",
+          "name": "Host Bubblewrap isolation/reboot/restore drills",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M1-09",
+          "name": "Add pinned GitHub Actions CI and fail-closed Linux host validation script",
+          "status": "DONE"
+        }
+      ],
+      "exit_conditions": [
+        "Automated test suite passes",
+        "Host safe-mode isolation is demonstrated",
+        "Abrupt restart and child cleanup are demonstrated",
+        "Snapshot restore verified",
+        "No job can complete from worker response alone"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "OS resource enforcement and storage lifecycle",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M2-01",
+          "name": "Cgroup v2/systemd CPU memory pids and I/O limits",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M2-02",
+          "name": "Process and GPU telemetry",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M2-03",
+          "name": "Storage retention and restore verification",
+          "status": "NOT_STARTED"
+        }
+      ],
+      "exit_conditions": [
+        "Resource fault injection proves bounded host impact",
+        "Storage retention preserves all recovery artifacts"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Model and harness integration",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M3-01",
+          "name": "Coding harness adapters",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M3-02",
+          "name": "Quota-aware provider router and fallback",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M3-03",
+          "name": "Checkpoint/resume and loop breaker",
+          "status": "NOT_STARTED"
+        }
+      ],
+      "exit_conditions": [
+        "Adapter conformance tests pass",
+        "Quota exhaustion and model death cannot lose job state"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "Independent QA, feature preservation and documentation governance",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M4-01",
+          "name": "Feature/API manifest and semantic regression baseline",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M4-02",
+          "name": "Independent reviewer identity and report",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M4-03",
+          "name": "Stub detection and documentation governance",
+          "status": "NOT_STARTED"
+        }
+      ],
+      "exit_conditions": [
+        "Reviewer can reject incomplete code",
+        "Feature deletion requires approval and replacement evidence"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "Minimal operator control center",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M5-01",
+          "name": "CLI-first dashboard and alerts",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M5-02",
+          "name": "Desktop resource budget verification",
+          "status": "NOT_STARTED"
+        }
+      ],
+      "exit_conditions": [
+        "Operator can identify task state and reason for blockage quickly",
+        "UI overhead remains within budget"
+      ]
+    },
+    {
+      "id": "M6",
+      "name": "Safe parallelism and project pilots",
+      "status": "NOT_STARTED",
+      "tasks": [
+        {
+          "id": "M6-01",
+          "name": "Git worktree isolation and merge coordinator",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M6-02",
+          "name": "Resource-aware queue",
+          "status": "NOT_STARTED"
+        },
+        {
+          "id": "M6-03",
+          "name": "Disposable project then selected repository pilots",
+          "status": "NOT_STARTED"
+        }
+      ],
+      "exit_conditions": [
+        "No lost updates under concurrency fault injection",
+        "Pilot completion evidence independently verified"
+      ]
+    }
+  ]
+}

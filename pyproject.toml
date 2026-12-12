@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-autonomous-development-platform"
+version = "0.1.0"
+description = "A durable, evidence-gated supervisor for local autonomous software-development jobs."
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: POSIX :: Linux", "License :: OSI Approved :: MIT License"]
+license = { text = "MIT" }
+authors = [{ name = "Local Autonomous Development Platform contributors" }]
+dependencies = []
+
+[project.scripts]
+lap = "lap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lap*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
