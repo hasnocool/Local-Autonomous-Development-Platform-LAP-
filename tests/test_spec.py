@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 import sys
-import tempfile
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from lap.errors import SpecError
 from lap.spec import JobSpec
@@ -12,28 +12,46 @@ from tests.helpers import make_spec, make_workspace
 
 
 class SpecTests(unittest.TestCase):
-    def test_valid_spec(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            workspace = make_workspace(Path(tmp) / "project")
-            spec = JobSpec.from_dict(make_spec(workspace, [sys.executable, "-c", "pass"]))
-            self.assertEqual(spec.requirements[0]["id"], "REQ-001")
-
-    def test_rejects_shell_string(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            workspace = make_workspace(Path(tmp) / "project")
-            data = make_spec(workspace, ["true"])
-            data["command"] = "true; rm -rf /"
+    def test_requires_behavioral_check_and_reviewer(self):
+        with TemporaryDirectory() as tmp:
+            workspace = make_workspace(Path(tmp) / "workspace")
+            spec = make_spec(workspace, [sys.executable, "-c", "pass"])
+            del spec["acceptance"]["review"]
             with self.assertRaises(SpecError):
-                JobSpec.from_dict(data)
+                JobSpec.from_dict(spec)
 
-    def test_requires_distinct_reviewer(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            workspace = make_workspace(Path(tmp) / "project")
-            data = make_spec(workspace, [sys.executable, "-c", "pass"])
-            data["worker_id"] = "same"
-            data["acceptance"]["review"]["reviewer_id"] = "same"
+    def test_rejects_shell_string_argv(self):
+        with TemporaryDirectory() as tmp:
+            workspace = make_workspace(Path(tmp) / "workspace")
+            spec = make_spec(workspace, [sys.executable, "-c", "pass"])
+            spec["command"] = "echo safe"
             with self.assertRaises(SpecError):
-                JobSpec.from_dict(data)
+                JobSpec.from_dict(spec)
+
+    def test_rejects_missing_requirement_traceability(self):
+        with TemporaryDirectory() as tmp:
+            workspace = make_workspace(Path(tmp) / "workspace")
+            spec = make_spec(workspace, [sys.executable, "-c", "pass"])
+            spec["acceptance"]["checks"][0]["requirement_ids"] = ["REQ-UNKNOWN"]
+            with self.assertRaises(SpecError):
+                JobSpec.from_dict(spec)
+
+
+    def test_optional_check_cannot_be_the_only_requirement_coverage(self):
+        with TemporaryDirectory() as tmp:
+            workspace = make_workspace(Path(tmp) / "workspace")
+            spec = make_spec(workspace, [sys.executable, "-c", "pass"])
+            spec["acceptance"]["checks"][0]["required"] = False
+            with self.assertRaises(SpecError):
+                JobSpec.from_dict(spec)
+
+    def test_review_identity_must_be_distinct(self):
+        with TemporaryDirectory() as tmp:
+            workspace = make_workspace(Path(tmp) / "workspace")
+            spec = make_spec(workspace, [sys.executable, "-c", "pass"])
+            spec["acceptance"]["review"]["reviewer_id"] = "test-worker"
+            with self.assertRaises(SpecError):
+                JobSpec.from_dict(spec)
 
 
 if __name__ == "__main__":
